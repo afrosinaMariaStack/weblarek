@@ -24,3 +24,19 @@ export interface IBuyer {
   address: string;
 }
 export type TBuyerErrors = Partial<Record<keyof IBuyer, string>>;
+export interface IProductResponse {
+  total: number;
+  items: IProduct[];
+}
+export interface IOrder {
+  payment: TPayment;
+  email: string;
+  phone: string;
+  address: string;
+  total: number;
+  items: string[];
+}
+export interface IOrderResponse {
+  id: string;
+  total: number;
+}
