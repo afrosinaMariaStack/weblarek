@@ -1,6 +1,6 @@
 import { IProduct } from "../../types/index";
 
-export class Catolog {
+export class Catalog {
   private products: IProduct[] = [];
   private preview: IProduct | undefined = undefined;
 
