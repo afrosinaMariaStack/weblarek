@@ -1,6 +1,6 @@
 import "./scss/styles.scss";
 import { Api } from "./components/base/Api";
-import { WebLarekApi } from "./components/base/WebLarekApi";
+import { WebLarekApi } from "./components/WebLarekApi";
 import { Catalog } from "./components/models/Catalog";
 import { Basket } from "./components/models/Basket";
 import { BuyersData } from "./components/models/BuyersData";
@@ -14,6 +14,7 @@ const buyersData = new BuyersData();
 catalog.setProducts(apiProducts.items);
 console.log("Товары каталога:", catalog.getProducts());
 const product = catalog.getProductById(apiProducts.items[0].id);
+console.log("Результат поиска товара по id:", product);
 
 if (product) {
   catalog.setPreview(product);
@@ -21,24 +22,34 @@ if (product) {
 
 console.log("Товар для просмотра:", catalog.getPreview());
 
-const productForBasket = apiProducts.items.find((item) => item.price !== null);
+const productForBasket = apiProducts.items
+  .filter((item) => item.price !== null)
+  .slice(0, 3);
 
-if (productForBasket) {
-  basket.addItem(productForBasket);
-}
+productForBasket.forEach((item) => {
+  basket.addItem(item);
+});
 
 console.log("Товары в корзине:", basket.getItems());
 console.log("Количество товаров:", basket.getCount());
 console.log("Стоимость корзины:", basket.getTotal());
 
-if (productForBasket) {
-  basket.removeItem(productForBasket);
-}
+console.log("Есть ли товар в корзине:", basket.hasItem(productForBasket[0].id));
+console.log(
+  "Есть ли товар в корзине после удаления:",
+  basket.hasItem(productForBasket[0].id),
+);
+console.log("Товары в корзине:", basket.getItems());
+console.log("Количество товаров:", basket.getCount());
+console.log("Стоимость корзины:", basket.getTotal());
 
-console.log("Корзина после удаления:", basket.getItems());
+basket.removeItem(productForBasket[0]);
+console.log("Корзина после удаления одного товара:", basket.getItems());
+console.log("Количество товаров после удаления:", basket.getCount());
 
 basket.clear();
 console.log("Количество товаров после очистки:", basket.getCount());
+console.log("Корзина после очистки:", basket.getItems());
 
 buyersData.saveData({
   payment: "card",

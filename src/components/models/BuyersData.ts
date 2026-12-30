@@ -8,7 +8,7 @@ export class BuyersData {
 
   getData(): IBuyer {
     return {
-      payment: this.payment as TPayment,
+      payment: this.payment,
       address: this.address,
       email: this.email,
       phone: this.phone,
